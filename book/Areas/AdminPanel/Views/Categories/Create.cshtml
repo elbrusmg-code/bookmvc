@@ -1,0 +1,35 @@
+@model book.DataContext.Entities.Category
+
+@{
+    ViewData["Title"] = "Yeni Kateqoriya";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Yeni Kateqoriya Yarat</h1>
+        <p class="page-subtitle">Z?hm?t olmasa kateqoriya m?lumatlar?n? daxil edin</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline btn-sm">Geri Qay?t</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="form-grid">
+                <div class="form-group" style="flex:1;">
+                    <label asp-for="Name" class="label req">Kateqoriya Ad? (Name)</label>
+                    <input asp-for="Name" class="input" placeholder="Roman, Tarix, vs." />
+                    <span asp-validation-for="Name" class="form-error"></span>
+                </div>
+                <div class="form-group" style="width:100px;">
+                    <label asp-for="Icon" class="label req">?kon(Emoji)</label>
+                    <input asp-for="Icon" class="input" placeholder="??" />
+                    <span asp-validation-for="Icon" class="form-error"></span>
+                </div>
+            </div>
+            <div style="margin-top:2rem;">
+                <button type="submit" class="btn btn-primary" style="justify-content:center; width: 100%; max-width: 200px;">Saxla</button>
+            </div>
+        </form>
+    </div>
+</div>

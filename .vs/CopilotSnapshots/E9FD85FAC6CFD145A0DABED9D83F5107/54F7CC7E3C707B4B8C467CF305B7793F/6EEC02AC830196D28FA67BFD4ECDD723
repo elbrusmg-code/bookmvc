@@ -1,0 +1,46 @@
+﻿```razor
+@model book.DataContext.Entities.Category
+
+@{
+    ViewData["Title"] = "Yeni Kateqoriya";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Yeni Kateqoriya Yarat</h1>
+        <p class="page-subtitle">Zəhmət olmasa kateqoriya məlumatlarını daxil edin</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline btn-sm">Geri Qayıt</a>
+</div>
+
+<div class="card p-2" style="max-width: 600px;">
+    <form asp-action="Create" method="post">
+        <div class="mb-1" style="display:flex;gap:1rem;">
+            <div style="flex:1;">
+                <label asp-for="Name" class="control-label">Kateqoriya Adı (Name)</label>
+                <input asp-for="Name" class="inp" placeholder="Roman, Tarix, vs." />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div style="width:100px;">
+                <label asp-for="Icon" class="control-label">İkon(Emoji)</label>
+                <input asp-for="Icon" class="inp" placeholder="📚" />
+                <span asp-validation-for="Icon" class="text-danger"></span>
+            </div>
+        </div>
+        
+        <div class="mb-1">
+            <label asp-for="Description" class="control-label">Təsvir (Description)</label>
+            <textarea asp-for="Description" class="inp" placeholder="Kateqoriya barədə qısa məlumat" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-2">
+            <label asp-for="ImageUrl" class="control-label">Şəkil URL</label>
+            <input asp-for="ImageUrl" class="inp" placeholder="https://..." />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+        <div style="margin-top:2rem;">
+            <button type="submit" class="btn btn-primary w-100" style="justify-content:center;">Saxla</button>
+        </div>
+    </form>
+</div>
+```

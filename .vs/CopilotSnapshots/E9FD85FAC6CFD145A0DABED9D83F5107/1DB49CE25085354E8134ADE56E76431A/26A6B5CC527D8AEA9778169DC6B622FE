@@ -1,0 +1,45 @@
+﻿@model book.DataContext.Entities.Product
+
+@{
+    ViewData["Title"] = "Yeni Kitab";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Yeni Kitab Yarat</h1>
+        <p class="page-subtitle">Zəhmət olmasa kitab məlumatlarını daxil edin</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline btn-sm">Geri Qayıt</a>
+</div>
+
+<div class="card p-2" style="max-width: 600px;">
+    <form asp-action="Create" method="post">
+        <div class="mb-1">
+            <label asp-for="Name" class="control-label">Başlıq</label>
+            <input asp-for="Name" class="inp" placeholder="Kitabın adını daxil edin" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-1">
+            <label asp-for="Description" class="control-label">Təsvir</label>
+            <textarea asp-for="Description" class="inp" placeholder="Kitab barədə qısa məlumat" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mb-2" style="display:flex;gap:1rem;">
+            <div style="flex:1;">
+                <label asp-for="AuthorId" class="control-label">Müəllif</label>
+                <select asp-for="AuthorId" class="inp" asp-items="ViewBag.Authors">
+                    <option value="">-- Seçin --</option>
+                </select>
+            </div>
+            <div style="flex:1;">
+                <label asp-for="CategoryId" class="control-label">Kateqoriya</label>
+                <select asp-for="CategoryId" class="inp" asp-items="ViewBag.Categories">
+                    <option value="">-- Seçin --</option>
+                </select>
+            </div>
+        </div>
+        <div style="margin-top:2rem;">
+            <button type="submit" class="btn btn-primary w-100" style="justify-content:center;">Saxla</button>
+        </div>
+    </form>
+</div>

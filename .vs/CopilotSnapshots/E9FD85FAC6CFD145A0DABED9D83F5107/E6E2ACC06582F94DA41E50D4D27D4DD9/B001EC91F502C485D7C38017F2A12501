@@ -1,0 +1,48 @@
+﻿@model IEnumerable<book.DataContext.Entities.Author>
+@{
+    ViewData["Title"] = "Mü?llifl?r";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Mü?llifl?r</h1>
+        <p class="page-subtitle">Kitablar?n mü?llif siyah?s?</p>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-primary btn-sm">+ Yeni Mü?llif</a>
+    </div>
+</div>
+
+<div class="card p-1">
+    <div style="overflow-x:auto;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ad? (Name)</th>
+                    <th>?m?liyyat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bu mü?llifi silm?k ist?diyiniz? ?minsiniz?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="3" style="text-align:center;padding:2rem;">Heç bir mü?llif tap?lmad?.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<book.DataContext.Entities.Category>
+@{
+    ViewData["Title"] = "Kateqoriyalar";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Kateqoriyalar</h1>
+        <p class="page-subtitle">Kitablar?n kateqoriya siyah?s?</p>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-primary btn-sm">+ Yeni Kateqoriya</a>
+    </div>
+</div>
+
+<div class="card p-1">
+    <div style="overflow-x:auto;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th>?kon(Icon)</th>
+                    <th>Ad? (Name)</th>
+                    <th>?m?liyyat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Icon</td>
+                        <td>@item.Name</td>
+                        <td>
+                            <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bu kateqoriyan? silm?k ist?diyiniz? ?minsiniz?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="3" style="text-align:center;padding:2rem;">Heç bir kateqoriya tap?lmad?.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

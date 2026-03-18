@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] — KitabDünyası</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="wrap">
+
+            <a href="/" class="brand">Kitab<span>Dünyası</span></a>
+
+            <nav class="nav-links">
+                <a href="/">Ana Səhifə</a>
+                <a href="/Books">Kitablar</a>
+                <a href="/Books?filter=new">Yeni Gələnlər</a>
+                <a href="/Books?filter=bestseller">Bestsellerlər</a>
+                <a href="/Books?filter=sale" class="hot">🔥 Endirimlər</a>
+                <a href="/Contact">Əlaqə</a>
+            </nav>
+
+            <div class="nav-right">
+                <div class="searchbar">
+                    <input type="text" id="search-inp" placeholder="Kitab, müəllif axtar...">
+                    <button class="btn btn-primary btn-sm" onclick="doSearch()">🔍</button>
+                </div>
+
+                <button class="btn btn-ghost btn-icon" title="İstəklər">❤️</button>
+
+                <a href="/Cart" class="cart-btn">
+                    🛒 <span class="cart-count" id="cart-count">0</span>
+                </a>
+
+                <a href="/Account/Login" class="btn btn-outline btn-sm">Giriş</a>
+                <a href="/Account/Register" class="btn btn-primary btn-sm">Qeydiyyat</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+
+                <div>
+                    <div class="footer-brand">Kitab<span>Dünyası</span></div>
+                    <p class="footer-desc">
+                        Azərbaycanın ən böyük onlayn kitab mağazası.
+                        10,000+ kitab, sürətli çatdırılma.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="soc-btn">f</a>
+                        <a href="#" class="soc-btn">📷</a>
+                        <a href="#" class="soc-btn">✈️</a>
+                        <a href="#" class="soc-btn">▶</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer-head">Kataloq</div>
+                    <div class="footer-links">
+                        <a href="/Books?filter=new">Yeni Gələnlər</a>
+                        <a href="/Books?filter=bestseller">Bestsellerlər</a>
+                        <a href="/Books?filter=sale">Endirimlər</a>
+                        <a href="/Categories">Kateqoriyalar</a>
+                        <a href="/Authors">Müəlliflər</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer-head">Hesabım</div>
+                    <div class="footer-links">
+                        <a href="/Account/Login">Giriş</a>
+                        <a href="/Account/Register">Qeydiyyat</a>
+                        <a href="/Orders">Sifarişlərim</a>
+                        <a href="/Wishlist">İstəklər</a>
+                        <a href="/Profile">Profil</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="footer-head">Yardım</div>
+                    <div class="footer-links">
+                        <a href="/Contact">Əlaqə</a>
+                        <a href="/Faq">Sual-Cavab</a>
+                        <a href="/Delivery">Çatdırılma</a>
+                        <a href="/Returns">Qaytarma</a>
+                        <a href="/Privacy">Gizlilik</a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 KitabDünyası. Bütün hüquqlar qorunur.</span>
+                <span>💳 Visa · Mastercard · Nağd çatdırılmada ödəniş</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast-wrap" id="toasts"></div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+</body>
+</html>

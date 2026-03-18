@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] — Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/admin/css/site.css" asp-append-version="true">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+</head>
+<body>
+    <div class="admin-wrap">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">📚</div>
+                <div>
+                    <div class="sidebar-logo-name">KitabDünyası</div>
+                    <div class="sidebar-logo-sub">Admin Panel</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-section">Əsas</div>
+                <a href="/Admin" class="s-link"><span class="s-link-icon">🏠</span> Dashboard</a>
+
+                <div class="nav-section">Kataloq</div>
+                <a href="/Admin/Books" class="s-link"><span class="s-link-icon">📚</span> Kitablar</a>
+                <a href="/Admin/Authors" class="s-link"><span class="s-link-icon">✍️</span> Müəlliflər</a>
+                <a href="/Admin/Categories" class="s-link"><span class="s-link-icon">🏷️</span> Kateqoriyalar</a>
+                <a href="/Admin/Publishers" class="s-link"><span class="s-link-icon">🏢</span> Nəşriyyatlar</a>
+
+                <div class="nav-section">Satış</div>
+                <a href="/Admin/Orders" class="s-link"><span class="s-link-icon">📦</span> Sifarişlər <span class="s-badge warn">5</span></a>
+                <a href="/Admin/Reviews" class="s-link"><span class="s-link-icon">⭐</span> Rəylər <span class="s-badge">3</span></a>
+                <a href="/Admin/Coupons" class="s-link"><span class="s-link-icon">🎟️</span> Kuponlar</a>
+
+                <div class="nav-section">İstifadəçilər</div>
+                <a href="/Admin/Users" class="s-link"><span class="s-link-icon">👥</span> İstifadəçilər</a>
+
+                <div class="nav-section">İdarəetmə</div>
+                <a href="/Admin/Banners" class="s-link"><span class="s-link-icon">🖼️</span> Bannerlər</a>
+                <a href="/Admin/Messages" class="s-link"><span class="s-link-icon">💬</span> Mesajlar <span class="s-badge danger">2</span></a>
+                <a href="/Admin/Settings" class="s-link"><span class="s-link-icon">⚙️</span> Parametrlər</a>
+                <a href="/" target="_blank" class="s-link"><span class="s-link-icon">🌐</span> Saytı aç</a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <div class="user-name">Admin</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+                <form method="post" action="/Account/Logout" style="margin-top:.3rem;">
+                    <button type="submit" class="btn btn-outline" style="width:100%;justify-content:center;font-size:.82rem;">
+                        🚪 Çıxış
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="admin-header">
+                <button class="h-btn" id="sidebar-toggle">☰</button>
+                <div class="header-title">@ViewData["Title"]</div>
+                <div class="header-space"></div>
+                <div class="header-search">
+                    <span style="color:var(--txt3);">🔍</span>
+                    <input type="text" placeholder="Axtarış...">
+                </div>
+                <a href="/Admin/Books/Create" class="btn btn-primary btn-sm">+ Yeni Kitab</a>
+                <button class="h-btn">
+                    🔔
+                    <span class="notif-dot"></span>
+                </button>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="admin-content">
+                @RenderBody()
+            </div>
+
+        </main>
+    </div>
+
+    <script src="~/admin/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

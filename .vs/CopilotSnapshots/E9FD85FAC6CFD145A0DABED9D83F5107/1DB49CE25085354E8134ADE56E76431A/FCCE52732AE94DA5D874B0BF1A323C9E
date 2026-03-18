@@ -1,0 +1,26 @@
+﻿@model book.DataContext.Entities.Author
+
+@{
+    ViewData["Title"] = "Yeni Müəllif";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Yeni Müəllif Yarat</h1>
+        <p class="page-subtitle">Zəhmət olmasa müəllif məlumatlarını daxil edin</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline btn-sm">Geri Qayıt</a>
+</div>
+
+<div class="card p-2" style="max-width: 600px;">
+    <form asp-action="Create" method="post">
+        <div class="mb-1">
+            <label asp-for="Name" class="control-label">Müəllifin Adı (Name)</label>
+            <input asp-for="Name" class="inp" placeholder="Nizami Gəncəvi, və s." />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div style="margin-top:2rem;">
+            <button type="submit" class="btn btn-primary w-100" style="justify-content:center;">Saxla</button>
+        </div>
+    </form>
+</div>

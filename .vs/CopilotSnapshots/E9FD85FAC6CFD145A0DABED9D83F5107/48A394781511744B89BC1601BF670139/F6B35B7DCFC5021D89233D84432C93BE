@@ -1,0 +1,8 @@
+﻿namespace book.DataContext.Entities
+{
+    public class Bio
+    {
+
+        
+    }
+}

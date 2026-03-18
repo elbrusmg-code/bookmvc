@@ -1,0 +1,61 @@
+﻿```razor
+@model IEnumerable<book.DataContext.Entities.Product>
+@{
+    ViewData["Title"] = "Kitablar";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Kitablar</h1>
+        <p class="page-subtitle">Bütün kitabların siyahısı</p>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-primary btn-sm">+ Yeni Kitab</a>
+    </div>
+</div>
+
+<div class="card p-1">
+    <div style="overflow-x:auto;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">Şəkil</th>
+                    <th>Başlıq (Title)</th>
+                    <th>Müəllif</th>
+                    <th>Kateqoriya</th>
+                    <th>Qiymət (Price)</th>
+                    <th>Təsvir</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" style="width:40px;height:40px;object-fit:cover;border-radius:4px;" />
+                            }
+                            else
+                            {
+                                <div style="width:40px;height:40px;background:#eee;border-radius:4px;"></div>
+                            }
+                        </td>
+                        <td>@item.Name</td>
+                        <td>@(item.Author?.Name ?? "Yoxdur")</td>
+                        <td>@(item.Category?.Name ?? "Yoxdur")</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>@(item.Description != null && item.Description.Length > 30 ? item.Description.Substring(0, 30) + "..." : item.Description)</td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" style="text-align:center;padding:2rem;">Heç bir kitab tapılmadı.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+```

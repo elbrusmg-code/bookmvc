@@ -1,0 +1,262 @@
+﻿@{
+    ViewData["Title"] = "Kitablar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+    🚚 <strong>50 ₼</strong>-dən yuxarı sifarişlərdə <strong>pulsuz çatdırılma!</strong>
+    &nbsp;·&nbsp; 📖 Hər həftə yeni kitablar əlavə olunur
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="wrap">
+        <div class="hero-text">
+            <div class="hero-tag">📚 Azərbaycanın Ən Böyük Kitab Mağazası</div>
+            <h1>
+                Hər Kitabda<br>
+                <em>Yeni Bir Dünya</em><br>
+                Sizi Gözləyir
+            </h1>
+            <p>10,000-dən çox kitab, ən yaxşı müəlliflər, sürətli çatdırılma.</p>
+            <div class="hero-btns">
+                <a href="#books" class="btn btn-primary btn-lg">📚 Kitabları Kəşf Et</a>
+                <a href="/Books?filter=new" class="btn btn-outline btn-lg">✨ Yeni Gələnlər</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="books-stack">
+                <div class="stack-card"><div class="cover">📗</div></div>
+                <div class="stack-card"><div class="cover">📘</div></div>
+                <div class="stack-card"><div class="cover">📕</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY PILLS -->
+<section class="cats-section">
+    <div class="wrap">
+        <div class="cats-row">
+            <div class="cat-pill active" data-cat="all">
+                <span class="icon">📚</span>
+                <span class="name">Hamısı</span>
+            </div>
+            <div class="cat-pill" data-cat="1">
+                <span class="icon">🧠</span>
+                <span class="name">Psixologiya</span>
+            </div>
+            <div class="cat-pill" data-cat="2">
+                <span class="icon">📖</span>
+                <span class="name">Roman</span>
+            </div>
+            <div class="cat-pill" data-cat="3">
+                <span class="icon">🔬</span>
+                <span class="name">Elm</span>
+            </div>
+            <div class="cat-pill" data-cat="4">
+                <span class="icon">💼</span>
+                <span class="name">Biznes</span>
+            </div>
+            <div class="cat-pill" data-cat="5">
+                <span class="icon">🏛️</span>
+                <span class="name">Tarix</span>
+            </div>
+            <div class="cat-pill" data-cat="6">
+                <span class="icon">🧒</span>
+                <span class="name">Uşaq</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN: FILTER + BOOKS -->
+<div class="wrap" id="books">
+    <div class="main-layout">
+
+        <!-- FILTER SIDEBAR -->
+        <aside>
+            <div class="filter-box">
+                <div class="filter-title">🔍 Filterlər</div>
+
+                <div class="filter-group">
+                    <div class="filter-label">Qiymət Aralığı (₼)</div>
+                    <div class="price-row">
+                        <input type="number" class="price-inp" placeholder="Min">
+                        <span class="price-sep">—</span>
+                        <input type="number" class="price-inp" placeholder="Maks">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">Müəllif</div>
+                    <label class="filter-check">
+                        <input type="checkbox"> Elçin Hüseynbəyli <span class="cnt">(12)</span>
+                    </label>
+                    <label class="filter-check">
+                        <input type="checkbox"> Robert Kiyosaki <span class="cnt">(8)</span>
+                    </label>
+                    <label class="filter-check">
+                        <input type="checkbox"> James Clear <span class="cnt">(3)</span>
+                    </label>
+                    <label class="filter-check">
+                        <input type="checkbox"> Napoleon Hill <span class="cnt">(5)</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">Dil</div>
+                    <label class="filter-check"><input type="checkbox"> Azərbaycan</label>
+                    <label class="filter-check"><input type="checkbox"> İngilis</label>
+                    <label class="filter-check"><input type="checkbox"> Rus</label>
+                    <label class="filter-check"><input type="checkbox"> Türk</label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-label">Minimum Reytinq</div>
+                    <label class="filter-check"><input type="radio" name="r"> ★★★★★ 5+</label>
+                    <label class="filter-check"><input type="radio" name="r"> ★★★★☆ 4+</label>
+                    <label class="filter-check"><input type="radio" name="r"> ★★★☆☆ 3+</label>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-check">
+                        <input type="checkbox"> Yalnız stokda olanlar
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:.4rem;">Filterlə</button>
+                <button class="btn btn-ghost" style="width:100%;justify-content:center;">Sıfırla</button>
+            </div>
+        </aside>
+
+        <!-- BOOKS -->
+        <div>
+            <div class="books-header">
+                <div>
+                    <h2 class="section-title">Kitablar</h2>
+                    <p class="books-meta">248 kitab tapıldı</p>
+                </div>
+                <select class="sort-sel">
+                    <option>Ən yeni</option>
+                    <option>Ucuzdan bahalıya</option>
+                    <option>Bahalıdan ucuza</option>
+                    <option>Reytinqə görə</option>
+                    <option>Ən populyar</option>
+                </select>
+            </div>
+
+            <!-- BOOK GRID -->
+            <div class="books-grid">
+
+                <!-- CARD 1 -->
+                <div class="book-card" data-cat="1">
+                    <div class="card-cover">
+                        <div class="placeholder">📗</div>
+                        <!--<img src="/img/book1.jpg" alt="Atomik Vərdişlər">-->
+                        <div class="card-overlay">
+                            <a href="/Books/Details/1" class="btn btn-primary btn-sm">Detallara bax</a>
+                        </div>
+                        <div class="card-badges">
+                            <span class="badge badge-best">Bestseller</span>
+                        </div>
+                        <button class="wish-btn" data-id="1" onclick="toggleWish(this)">🤍</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Psixologiya</div>
+                        <h3 class="card-title">
+                            <a href="/Books/Details/1" style="color:inherit;">Atomik Vərdişlər</a>
+                        </h3>
+                        <div class="card-author">James Clear</div>
+                        <div class="card-stars">★★★★★ <span>(142)</span></div>
+                        <div class="card-foot">
+                            <div class="card-price">
+                                <span class="price-now">18.50 ₼</span>
+                                <span class="price-was">24.00 ₼</span>
+                            </div>
+                            <button class="add-btn" onclick="addCart(1, this)">🛒 Əlavə et</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="book-card" data-cat="2">
+                    <div class="card-cover">
+                        <div class="placeholder">📘</div>
+                        <!--<img src="/img/book2.jpg" alt="Dünyanın Sonu">-->
+                        <div class="card-overlay">
+                            <a href="/Books/Details/2" class="btn btn-primary btn-sm">Detallara bax</a>
+                        </div>
+                        <div class="card-badges">
+                            <span class="badge badge-new">Yeni</span>
+                        </div>
+                        <button class="wish-btn" data-id="2" onclick="toggleWish(this)">🤍</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Roman</div>
+                        <h3 class="card-title">
+                            <a href="/Books/Details/2" style="color:inherit;">Dünyanın Sonu</a>
+                        </h3>
+                        <div class="card-author">Elçin Hüseynbəyli</div>
+                        <div class="card-stars">★★★★☆ <span>(38)</span></div>
+                        <div class="card-foot">
+                            <div class="card-price">
+                                <span class="price-now">12.00 ₼</span>
+                            </div>
+                            <button class="add-btn" onclick="addCart(2, this)">🛒 Əlavə et</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="book-card" data-cat="4">
+                    <div class="card-cover">
+                        <div class="placeholder">📕</div>
+                        <!--<img src="/img/book3.jpg" alt="Zəngin Ata, Kasıb Ata">-->
+                        <div class="card-overlay">
+                            <a href="/Books/Details/3" class="btn btn-primary btn-sm">Detallara bax</a>
+                        </div>
+                        <div class="card-badges">
+                            <span class="badge badge-sale">-20%</span>
+                        </div>
+                        <button class="wish-btn" data-id="3" onclick="toggleWish(this)">🤍</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-cat">Biznes</div>
+                        <h3 class="card-title">
+                            <a href="/Books/Details/3" style="color:inherit;">Zəngin Ata, Kasıb Ata</a>
+                        </h3>
+                        <div class="card-author">Robert Kiyosaki</div>
+                        <div class="card-stars">★★★★★ <span>(97)</span></div>
+                        <div class="card-foot">
+                            <div class="card-price">
+                                <span class="price-now">16.00 ₼</span>
+                                <span class="price-was">20.00 ₼</span>
+                            </div>
+                            <button class="add-btn" onclick="addCart(3, this)">🛒 Əlavə et</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- buraya daha çox .book-card əlavə edəcəksən -->
+
+            </div>
+            <!-- /BOOK GRID -->
+            <!-- PAGINATION -->
+            <div class="pagination">
+                <span class="pg-btn disabled">‹</span>
+                <a href="#" class="pg-btn active">1</a>
+                <a href="#" class="pg-btn">2</a>
+                <a href="#" class="pg-btn">3</a>
+                <span class="pg-dots">···</span>
+                <a href="#" class="pg-btn">12</a>
+                <a href="#" class="pg-btn">›</a>
+            </div>
+        </div>
+        <!-- /BOOKS -->
+
+    </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>

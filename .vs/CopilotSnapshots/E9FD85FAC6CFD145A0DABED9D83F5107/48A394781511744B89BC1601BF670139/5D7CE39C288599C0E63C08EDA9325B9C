@@ -1,0 +1,11 @@
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace book.Areas.AdminPanel.Controllers
+{
+    [Area("AdminPanel")]
+    [Route("Admin/[controller]/[action=Index]/{id?}")]
+    public class AdminBaseController : Controller
+    {
+       
+    }
+}

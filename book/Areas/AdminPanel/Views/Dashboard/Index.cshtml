@@ -1,0 +1,326 @@
+﻿
+
+<!-- PAGE HEAD -->
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Xoş gəldiniz, Admin 👋</p>
+    </div>
+    <div style="display:flex;gap:.5rem;">
+        <a href="/Admin/Books/Create" class="btn btn-primary">+ Yeni Kitab</a>
+        <a href="/Admin/Orders" class="btn btn-outline">📦 Sifarişlər</a>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-head">
+            <div class="stat-icon">💰</div>
+            <span class="stat-trend up">↑ 12%</span>
+        </div>
+        <div class="stat-value">24,850 ₼</div>
+        <div class="stat-label">Ümumi Gəlir</div>
+        <div class="stat-sub">Bu ay: 3,420 ₼</div>
+    </div>
+
+    <div class="stat-card orange">
+        <div class="stat-head">
+            <div class="stat-icon">📦</div>
+            <span class="stat-trend up">↑ 8%</span>
+        </div>
+        <div class="stat-value">1,284</div>
+        <div class="stat-label">Ümumi Sifariş</div>
+        <div class="stat-sub">Bu ay: 142</div>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-head">
+            <div class="stat-icon">👥</div>
+            <span class="stat-trend up">↑ 5%</span>
+        </div>
+        <div class="stat-value">3,761</div>
+        <div class="stat-label">İstifadəçilər</div>
+        <div class="stat-sub">Bu ay: 48 yeni</div>
+    </div>
+
+    <div class="stat-card yellow">
+        <div class="stat-head">
+            <div class="stat-icon">📚</div>
+        </div>
+        <div class="stat-value">642</div>
+        <div class="stat-label">Kitab Sayı</div>
+        <div class="stat-sub">Stokda yox: 7</div>
+    </div>
+
+</div>
+
+<!-- CHARTS ROW -->
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1rem;">
+
+    <div class="card">
+        <div class="card-head">
+            <div>
+                <div class="card-title">Aylıq Gəlir</div>
+                <div class="card-subtitle">Son 12 ay</div>
+            </div>
+            <div style="display:flex;gap:.5rem;">
+                <button class="btn btn-outline btn-sm">Bu il</button>
+                <button class="btn btn-outline btn-sm">Keçən il</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="chart-box">
+                <canvas id="revenue-chart"
+                        data-values="[1200,1800,1400,2200,1900,2800,3100,2600,3400,2900,3800,3420]">
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <div class="card-title">Sifariş Statusları</div>
+            <div class="card-subtitle">Bu ay</div>
+        </div>
+        <div class="card-body">
+            <div class="chart-box">
+                <canvas id="order-status-chart"
+                        data-values="[28,45,58,11]">
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- BOTTOM ROW -->
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem;">
+
+    <!-- Son Sifarişlər -->
+    <div class="card" style="grid-column:span 2;">
+        <div class="card-head">
+            <div>
+                <div class="card-title">Son Sifarişlər</div>
+                <div class="card-subtitle">Ən son 5 sifariş</div>
+            </div>
+            <a href="/Admin/Orders" class="btn btn-outline btn-sm">Hamısına bax →</a>
+        </div>
+        <div class="tbl-wrap">
+            <table class="tbl">
+                <thead>
+                    <tr>
+                        <th>Sifariş №</th>
+                        <th>Müştəri</th>
+                        <th>Məbləğ</th>
+                        <th>Status</th>
+                        <th>Tarix</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span style="font-family:var(--font-mono);font-size:.82rem;color:var(--primary);">ORD-2024-0142</span></td>
+                        <td>
+                            <div style="font-weight:600;font-size:.87rem;">Nigar Əliyeva</div>
+                            <div style="font-size:.75rem;color:var(--txt2);">nigar@mail.com</div>
+                        </td>
+                        <td style="font-weight:700;">47.50 ₼</td>
+                        <td><span class="badge badge-pending">Gözlənilir</span></td>
+                        <td style="font-size:.8rem;color:var(--txt2);">16.03.24</td>
+                        <td><a href="/Admin/Orders/Details/1" class="btn btn-outline btn-sm btn-icon">👁</a></td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:var(--font-mono);font-size:.82rem;color:var(--primary);">ORD-2024-0141</span></td>
+                        <td>
+                            <div style="font-weight:600;font-size:.87rem;">Rauf Məmmədov</div>
+                            <div style="font-size:.75rem;color:var(--txt2);">rauf@mail.com</div>
+                        </td>
+                        <td style="font-weight:700;">32.00 ₼</td>
+                        <td><span class="badge badge-shipped">Göndərildi</span></td>
+                        <td style="font-size:.8rem;color:var(--txt2);">15.03.24</td>
+                        <td><a href="/Admin/Orders/Details/2" class="btn btn-outline btn-sm btn-icon">👁</a></td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:var(--font-mono);font-size:.82rem;color:var(--primary);">ORD-2024-0140</span></td>
+                        <td>
+                            <div style="font-weight:600;font-size:.87rem;">Leyla Həsənova</div>
+                            <div style="font-size:.75rem;color:var(--txt2);">leyla@mail.com</div>
+                        </td>
+                        <td style="font-weight:700;">89.00 ₼</td>
+                        <td><span class="badge badge-delivered">Çatdırıldı</span></td>
+                        <td style="font-size:.8rem;color:var(--txt2);">14.03.24</td>
+                        <td><a href="/Admin/Orders/Details/3" class="btn btn-outline btn-sm btn-icon">👁</a></td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:var(--font-mono);font-size:.82rem;color:var(--primary);">ORD-2024-0139</span></td>
+                        <td>
+                            <div style="font-weight:600;font-size:.87rem;">Tural İsmayılov</div>
+                            <div style="font-size:.75rem;color:var(--txt2);">tural@mail.com</div>
+                        </td>
+                        <td style="font-weight:700;">21.50 ₼</td>
+                        <td><span class="badge badge-cancelled">Ləğv edildi</span></td>
+                        <td style="font-size:.8rem;color:var(--txt2);">13.03.24</td>
+                        <td><a href="/Admin/Orders/Details/4" class="btn btn-outline btn-sm btn-icon">👁</a></td>
+                    </tr>
+                    <tr>
+                        <td><span style="font-family:var(--font-mono);font-size:.82rem;color:var(--primary);">ORD-2024-0138</span></td>
+                        <td>
+                            <div style="font-weight:600;font-size:.87rem;">Aytən Quliyeva</div>
+                            <div style="font-size:.75rem;color:var(--txt2);">ayten@mail.com</div>
+                        </td>
+                        <td style="font-weight:700;">56.00 ₼</td>
+                        <td><span class="badge badge-active">Təsdiqləndi</span></td>
+                        <td style="font-size:.8rem;color:var(--txt2);">12.03.24</td>
+                        <td><a href="/Admin/Orders/Details/5" class="btn btn-outline btn-sm btn-icon">👁</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Top Kitablar -->
+    <div class="card">
+        <div class="card-head">
+            <div class="card-title">Ən Çox Satılan</div>
+            <div class="card-subtitle">Bu ay top 5</div>
+        </div>
+        <div class="card-body" style="padding:1rem 1.25rem;">
+
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.6rem 0;border-bottom:1px solid var(--border);">
+                <div style="width:24px;height:24px;border-radius:6px;background:rgba(234,179,8,.15);color:var(--warning);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;">1</div>
+                <div style="width:32px;height:42px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Atomik Vərdişlər</div>
+                    <div style="font-size:.75rem;color:var(--txt2);">48 ədəd</div>
+                </div>
+                <div style="font-size:.85rem;font-weight:700;color:var(--success);">888₼</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.6rem 0;border-bottom:1px solid var(--border);">
+                <div style="width:24px;height:24px;border-radius:6px;background:rgba(148,163,184,.15);color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;">2</div>
+                <div style="width:32px;height:42px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Zəngin Ata, Kasıb Ata</div>
+                    <div style="font-size:.75rem;color:var(--txt2);">35 ədəd</div>
+                </div>
+                <div style="font-size:.85rem;font-weight:700;color:var(--success);">560₼</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.6rem 0;border-bottom:1px solid var(--border);">
+                <div style="width:24px;height:24px;border-radius:6px;background:rgba(180,83,9,.15);color:#b45309;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;">3</div>
+                <div style="width:32px;height:42px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Düşün və Var Ol</div>
+                    <div style="font-size:.75rem;color:var(--txt2);">29 ədəd</div>
+                </div>
+                <div style="font-size:.85rem;font-weight:700;color:var(--success);">406₼</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.6rem 0;border-bottom:1px solid var(--border);">
+                <div style="width:24px;height:24px;border-radius:6px;background:var(--surface3);color:var(--txt2);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;">4</div>
+                <div style="width:32px;height:42px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dünyanın Sonu</div>
+                    <div style="font-size:.75rem;color:var(--txt2);">22 ədəd</div>
+                </div>
+                <div style="font-size:.85rem;font-weight:700;color:var(--success);">264₼</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.6rem 0;">
+                <div style="width:24px;height:24px;border-radius:6px;background:var(--surface3);color:var(--txt2);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;">5</div>
+                <div style="width:32px;height:42px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">1984</div>
+                    <div style="font-size:.75rem;color:var(--txt2);">18 ədəd</div>
+                </div>
+                <div style="font-size:.85rem;font-weight:700;color:var(--success);">198₼</div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- 3RD ROW -->
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+
+    <!-- Kateqoriya chart -->
+    <div class="card">
+        <div class="card-head">
+            <div class="card-title">Kateqoriya Satışları</div>
+        </div>
+        <div class="card-body">
+            <div class="chart-box" style="height:200px;">
+                <canvas id="cat-chart"
+                        data-labels='["Psixologiya","Biznes","Roman","Elm","Tarix"]'
+                        data-values="[120,95,78,45,32]">
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Az stok -->
+    <div class="card">
+        <div class="card-head">
+            <div class="card-title">⚠️ Az Stok</div>
+            <span class="badge badge-pending">3 ədəd</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.65rem 1.25rem;border-bottom:1px solid var(--border);">
+                <div style="width:28px;height:36px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;font-size:.83rem;font-weight:600;">Atomik Vərdişlər</div>
+                <span class="badge badge-pending">2</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.65rem 1.25rem;border-bottom:1px solid var(--border);">
+                <div style="width:28px;height:36px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;font-size:.83rem;font-weight:600;">1984</div>
+                <span class="badge badge-pending">3</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.65rem 1.25rem;">
+                <div style="width:28px;height:36px;border-radius:4px;background:var(--surface3);flex-shrink:0;"></div>
+                <div style="flex:1;font-size:.83rem;font-weight:600;">Dünyanın Sonu</div>
+                <span class="badge badge-cancelled">0</span>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="/Admin/Books?filter=lowstock" class="btn btn-warning btn-sm">Hamısına bax</a>
+        </div>
+    </div>
+
+    <!-- Son mesajlar -->
+    <div class="card">
+        <div class="card-head">
+            <div class="card-title">💬 Son Mesajlar</div>
+            <span class="badge badge-pending">2 yeni</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+            <div style="padding:.75rem 1.25rem;border-bottom:1px solid var(--border);background:rgba(99,102,241,.04);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:.2rem;">
+                    <span style="font-size:.85rem;font-weight:700;">Nigar Əliyeva</span>
+                    <span style="font-size:.72rem;color:var(--txt3);">14:32</span>
+                </div>
+                <div style="font-size:.78rem;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sifarişim nə vaxt çatacaq?</div>
+            </div>
+            <div style="padding:.75rem 1.25rem;border-bottom:1px solid var(--border);background:rgba(99,102,241,.04);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:.2rem;">
+                    <span style="font-size:.85rem;font-weight:700;">Tural İsmayılov</span>
+                    <span style="font-size:.72rem;color:var(--txt3);">11:15</span>
+                </div>
+                <div style="font-size:.78rem;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Kitabı qaytarmaq istəyirəm</div>
+            </div>
+            <div style="padding:.75rem 1.25rem;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:.2rem;">
+                    <span style="font-size:.85rem;font-weight:500;">Leyla Həsənova</span>
+                    <span style="font-size:.72rem;color:var(--txt3);">Dünən</span>
+                </div>
+                <div style="font-size:.78rem;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Əla xidmət, təşəkkür edirəm!</div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="/Admin/Messages" class="btn btn-outline btn-sm">Hamısına bax →</a>
+        </div>
+    </div>
+
+</div>

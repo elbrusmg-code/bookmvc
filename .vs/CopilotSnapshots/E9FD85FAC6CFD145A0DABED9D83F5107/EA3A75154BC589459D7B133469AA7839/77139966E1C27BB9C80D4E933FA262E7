@@ -1,0 +1,59 @@
+﻿@model book.DataContext.Entities.Product
+
+@{
+    ViewData["Title"] = "Yeni Kitab";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Yeni Kitab Yarat</h1>
+        <p class="page-subtitle">Zəhmət olmasa kitab məlumatlarını daxil edin</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline btn-sm">Geri Qayıt</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="form-grid">
+                <div class="form-group form-full">
+                    <label asp-for="Name" class="label req">Başlıq</label>
+                    <input asp-for="Name" class="input" placeholder="Kitabın adını daxil edin" />
+                    <span asp-validation-for="Name" class="form-error"></span>
+                </div>
+                
+                <div class="form-group form-full">
+                    <label asp-for="Description" class="label req">Təsvir</label>
+                    <textarea asp-for="Description" class="textarea" placeholder="Kitab barədə qısa məlumat"></textarea>
+                    <span asp-validation-for="Description" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="AuthorId" class="label req">Müəllif</label>
+                    <select asp-for="AuthorId" class="select" asp-items="ViewBag.Authors">
+                        <option value="">-- Seçin --</option>
+                    </select>
+                    <span asp-validation-for="AuthorId" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CategoryId" class="label req">Kateqoriya</label>
+                    <select asp-for="CategoryId" class="select" asp-items="ViewBag.Categories">
+                        <option value="">-- Seçin --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="form-error"></span>
+                </div>
+
+                <div class="form-group form-full">
+                    <label asp-for="ImageFile" class="label">Kitabın Şəkli (Image)</label>
+                    <input asp-for="ImageFile" type="file" accept="image/*" class="input" style="padding: 0.4rem;" />
+                    <span asp-validation-for="ImageFile" class="form-error"></span>
+                </div>
+            </div>
+
+            <div style="margin-top:2rem;">
+                <button type="submit" class="btn btn-primary" style="justify-content:center; width: 100%; max-width: 200px;">Saxla</button>
+            </div>
+        </form>
+    </div>
+</div>

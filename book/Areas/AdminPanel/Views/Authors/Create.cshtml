@@ -1,0 +1,30 @@
+@model book.DataContext.Entities.Author
+
+@{
+    ViewData["Title"] = "Yeni Mü?llif";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Yeni Mü?llif Yarat</h1>
+        <p class="page-subtitle">Z?hm?t olmasa mü?llif m?lumatlar?n? daxil edin</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline btn-sm">Geri Qay?t</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <div class="form-grid">
+                <div class="form-group form-full">
+                    <label asp-for="Name" class="label req">Mü?llifin Ad? (Name)</label>
+                    <input asp-for="Name" class="input" placeholder="Nizami G?nc?vi, v? s." />
+                    <span asp-validation-for="Name" class="form-error"></span>
+                </div>
+            </div>
+            <div style="margin-top:2rem;">
+                <button type="submit" class="btn btn-primary" style="justify-content:center; width: 100%; max-width: 200px;">Saxla</button>
+            </div>
+        </form>
+    </div>
+</div>

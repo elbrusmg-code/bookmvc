@@ -1,0 +1,57 @@
+﻿```razor
+@model IEnumerable<book.DataContext.Entities.Category>
+@{
+    ViewData["Title"] = "Kateqoriyalar";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Kateqoriyalar</h1>
+        <p class="page-subtitle">Kitabların kateqoriya siyahısı</p>
+    </div>
+    <div>
+        <a asp-action="Create" class="btn btn-primary btn-sm">+ Yeni Kateqoriya</a>
+    </div>
+</div>
+
+<div class="card p-1">
+    <div style="overflow-x:auto;">
+        <table class="tbl">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">Şəkil</th>
+                    <th>Adı (Name)</th>
+                    <th>Təsvir (Description)</th>
+                    <th>İkon(Icon)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" style="width:40px;height:40px;object-fit:cover;border-radius:4px;" />
+                            }
+                            else
+                            {
+                                <div style="width:40px;height:40px;background:#eee;border-radius:4px;"></div>
+                            }
+                        </td>
+                        <td>@item.Name</td>
+                        <td>@item.Description</td>
+                        <td>@item.Icon</td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" style="text-align:center;padding:2rem;">Heç bir kateqoriya tapılmadı.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+```
